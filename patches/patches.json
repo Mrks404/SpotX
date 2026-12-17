@@ -941,6 +941,14 @@
                     "fr": "1.3.9",
                     "to": ""
                 }
+            },
+            "LeaderboardClickTracking": {
+                "name": "enableLeaderboardClickTracking",
+                "native_description": "Enable blur-based click tracking for leaderboard iframe ads",
+                "version": {
+                    "fr": "1.3.14",
+                    "to": ""
+                }
             }
         },
         "EnableExp": {
@@ -2775,20 +2783,10 @@
         "minjson": {
             "version": {
                 "fr": "1.1.70",
-                "to": ""
+                "to": "1.2.64"
             },
-            "match": [
-                "  ",
-                "    ",
-                "\": ",
-                "\r?\n(?!\\(1|\\d)"
-            ],
-            "replace": [
-                "",
-                "",
-                "\":",
-                ""
-            ]
+            "match": "(\"[^\"\\\\]*(?:\\\\.[^\"\\\\]*)*\")|\\s+",
+            "replace": "$1"
         },
         "block_subfeeds": {
             "version": {
@@ -2897,7 +2895,7 @@
                 "fr": "1.1.70",
                 "to": ""
             },
-            "match": "(ADS_PREMIUM,isPremium:|\\.isPremium=)[\\w$]+(?:\\.payload)?(.{20,300}?isHptoHidden[:=])[\\w$]+(?:\\.payload)?",
+            "match": "(isPremium[:=])(?<=ADS_PREMIUM,isPremium:|\\.isPremium=)[\\w$]+(?:\\.payload)?(.{20,300}?isHptoHidden[:=])[\\w$]+(?:\\.payload)?",
             "replace": "$1true$2true"
         },
         "sentry": {
@@ -2911,7 +2909,7 @@
         "disablelog": {
             "version": {
                 "fr": "1.1.70",
-                "to": ""
+                "to": "1.3.13"
             },
             "match": "sp://logging/v3/\\w+",
             "replace": ""
@@ -3010,8 +3008,8 @@
                 "fr": "1.2.55",
                 "to": ""
             },
-            "match": "=>\\{((?:(?!=>\\{).)*?(?=\"loggedin_upgrade_menu))",
-            "replace": "=>{ return null; $1"
+            "match": "=>\\{(?=[^{\"\\n]*\"loggedin_upgrade_menu)",
+            "replace": "$& return null; "
         },
         "hideEmptyYourEpisodes": {
             "version": {
